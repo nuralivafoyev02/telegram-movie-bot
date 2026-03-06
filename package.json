@@ -1,0 +1,22 @@
+{
+  "name": "telegram-movie-bot",
+  "version": "1.0.0",
+  "description": "Telegram movie and serial bot with forced subscription, admin panel, channel posting, and searchable catalog.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "lint": "node --check src/index.js"
+  },
+  "keywords": ["telegram", "bot", "telegraf", "movies", "serials"],
+  "author": "OpenAI",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "telegraf": "^4.16.3"
+  }
+}
