@@ -36,7 +36,7 @@ const bot = new Telegraf(config.botToken);
 async function answerCb(ctx, text = '') {
   try {
     await ctx.answerCbQuery(text || undefined);
-  } catch (_) {}
+  } catch (_) { }
 }
 
 async function safeEditOrReply(ctx, text, extra = {}) {
@@ -58,7 +58,7 @@ async function notifyOwner(message) {
   if (!config.logChatId) return;
   try {
     await bot.telegram.sendMessage(config.logChatId, message, { parse_mode: 'HTML' });
-  } catch (_) {}
+  } catch (_) { }
 }
 
 function getStartPayload(ctx) {
@@ -142,7 +142,7 @@ async function showAdminsPanel(ctx) {
 ${formatAdminList(adminEntries)}
 
 ` +
-      `${canManage ? 'Admin qo‘shish yoki o‘chirishni pastdagi tugmalar orqali qiling.' : 'Adminlarni boshqarish faqat owner uchun ochiq.'}`,
+    `${canManage ? 'Admin qo‘shish yoki o‘chirishni pastdagi tugmalar orqali qiling.' : 'Adminlarni boshqarish faqat owner uchun ochiq.'}`,
     { reply_markup: adminManagementKeyboard(canManage, adminEntries.filter((admin) => Number(admin.id) !== Number(config.ownerId))).reply_markup }
   );
 }
@@ -153,13 +153,13 @@ async function showStats(ctx) {
   return safeEditOrReply(
     ctx,
     `📊 <b>Statistika</b>\n\n` +
-      `👥 Foydalanuvchilar: <b>${users}</b>\n` +
-      `🎞 Jami kontent: <b>${stats.total}</b>\n` +
-      `🎬 Kinolar: <b>${stats.movies}</b>\n` +
-      `📺 Seriallar: <b>${stats.serials}</b>\n` +
-      `⭐ Top belgilangan: <b>${stats.topMarked}</b>\n` +
-      `👁 Ko‘rishlar: <b>${stats.totalViews}</b>\n` +
-      `⬇️ Yuklashlar: <b>${stats.totalDownloads}</b>`,
+    `👥 Foydalanuvchilar: <b>${users}</b>\n` +
+    `🎞 Jami kontent: <b>${stats.total}</b>\n` +
+    `🎬 Kinolar: <b>${stats.movies}</b>\n` +
+    `📺 Seriallar: <b>${stats.serials}</b>\n` +
+    `⭐ Top belgilangan: <b>${stats.topMarked}</b>\n` +
+    `👁 Ko‘rishlar: <b>${stats.totalViews}</b>\n` +
+    `⬇️ Yuklashlar: <b>${stats.totalDownloads}</b>`,
     { reply_markup: adminPanelKeyboard().reply_markup }
   );
 }
@@ -202,10 +202,7 @@ async function promptForSearch(ctx) {
   return safeEditOrReply(
     ctx,
     `🔎 <b>Kino qidirish</b>
-
-Kino nomi, janri yoki <b>kino kodi</b>ni yuboring. Masalan: <code>interstellar</code>, <code>jangari</code> yoki <code>25</code>
-
-<i>Kod yuborsangiz, kino darrov yuklab beriladi.</i>`
+    Iltimos kino kodini yuboring.`
   );
 }
 
@@ -229,7 +226,12 @@ async function showContentDetails(ctx, id) {
 
 async function sendContentToUser(ctx, item) {
   const caption = formatContentCaption(item, { includeDownloadHint: false });
-  const extra = { caption, parse_mode: 'HTML' };
+  const extra = {
+    caption,
+    parse_mode: 'HTML',
+    protect_content: config.protectContent,
+  };
+
   if (item.fileKind === 'video') {
     await ctx.replyWithVideo(item.fileId, extra);
   } else {
@@ -240,7 +242,12 @@ async function sendContentToUser(ctx, item) {
 async function publishContentToChannel(item, channel) {
   const caption = formatContentCaption(item);
   const keyboard = channelPostKeyboard(config.botUsername, item.id, item.type === 'serial' ? '⬇️ Serialni yuklash' : '⬇️ Kinoni yuklash');
-  const extra = { caption, parse_mode: 'HTML', reply_markup: keyboard.reply_markup };
+  const extra = {
+    caption,
+    parse_mode: 'HTML',
+    reply_markup: keyboard.reply_markup,
+    protect_content: config.protectContent,
+  };
   let message;
   if (item.fileKind === 'video') {
     message = await bot.telegram.sendVideo(channel.chatId, item.fileId, extra);
@@ -646,7 +653,7 @@ bot.on('text', async (ctx) => {
       if (!url) {
         try {
           url = await ctx.telegram.exportChatInviteLink(chat.id);
-        } catch (_) {}
+        } catch (_) { }
       }
       if (!url) {
         return ctx.reply('Kanal linkini olishning iloji bo‘lmadi. Private kanal bo‘lsa botga invite link yaratish huquqini bering, public kanal bo‘lsa username qo‘ying.');
@@ -757,7 +764,7 @@ bot.on('message', async (ctx, next) => {
     if (!url) {
       try {
         url = await ctx.telegram.exportChatInviteLink(forwardedChat.id);
-      } catch (_) {}
+      } catch (_) { }
     }
     if (!url) {
       return ctx.reply('Forward qilingan kanal topildi, lekin linkni olib bo‘lmadi. Botga invite link yaratish huquqini bering yoki kanalga public username qo‘ying.');
@@ -824,7 +831,7 @@ bot.catch(async (error, ctx) => {
   await notifyOwner(`💥 <b>Unhandled error</b>\n<code>${escapeHtml(error.message)}</code>`);
   try {
     await ctx.reply('Kutilmagan xatolik yuz berdi.');
-  } catch (_) {}
+  } catch (_) { }
 });
 
 (async () => {

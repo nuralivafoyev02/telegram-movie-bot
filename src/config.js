@@ -18,6 +18,7 @@ const config = {
   ownerId: Number(requireEnv('OWNER_ID')),
   botUsername: (process.env.BOT_USERNAME || '').replace('@', ''),
   ownerOnlyAdminManagement: String(process.env.OWNER_ONLY_ADMIN_MANAGEMENT || 'true') === 'true',
+  protectContent: String(process.env.PROTECT_CONTENT || 'true') === 'true',
   logChatId: process.env.LOG_CHAT_ID || '',
   dataDir,
 };
