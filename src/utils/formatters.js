@@ -32,7 +32,7 @@ function formatContentCaption(item, { includeDownloadHint = true } = {}) {
     item.genres?.length ? `🎭 Janr: <b>${escapeHtml(item.genres.join(', '))}</b>` : '',
     item.tags?.length ? `🏷 Teglar: <b>${escapeHtml(item.tags.map((tag) => `#${tag.replace(/\s+/g, '_')}`).join(' '))}</b>` : '',
     item.description ? `\n📝 ${escapeHtml(item.description)}` : '',
-    `👁 Ko‘rishlar: <b>${escapeHtml(item.views)}</b> | ⬇️ Yuklamalar: <b>${escapeHtml(item.downloads)}</b> \n\n`,
+    `👁 Ko‘rishlar: <b>${escapeHtml(item.views)}</b> | ⬇️ Yuklamalar: <b>${escapeHtml(item.downloads)}</b>\n`,
     `Bot manzili: ${escapeHtml(process.env.BOT_USERNAME)}`,
     includeDownloadHint ? '\n⬇️ Pastdagi tugma orqali yuklab oling.' : '',
   ].filter(Boolean);
